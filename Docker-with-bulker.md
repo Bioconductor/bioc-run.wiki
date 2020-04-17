@@ -19,19 +19,32 @@ docker run \
 
 ## Bulker
 
-To simplify this I am now instead using [bulker.io](https://bulker.io/) everyday Docker use on my laptop and server. It allows me to decide on the Docker images, tags, and options I want to use, to configure these, and then to forget about it and go about work using short command-line options.  For example, instead of running the above command I now just run `rstudio-server-dev` for the development version of Bioconductor or `rstudio-server` for the release version, or both at the same time. And I don't have to define a bunch of aliases to do it, this is what Bulker does.
+To simplify this I am now instead using [bulker.io](https://bulker.io/) everyday Docker use on my laptop and server. It allows me to decide on the Docker images, tags, and options I want to use, to configure these, and then to forget about it and go about work using short command-line options.  For example, instead of running the above command I now just run `rstudio-server-dev` for the development version of Bioconductor or `rstudio-server` for the release version, or both at the same time. It maps your home directory and user permissions into the container, so you can continue working on your home directory (and other mount points if you wish) as if you hadn't moved into a Docker container. And I don't have to define a bunch of long aliases, this is what Bulker does.
 
 ## Bulker quick-start
 
 This assumes you can run some things on the command line. 
-Bulker has good [documentation](https://bulker.databio.org/en/latest/), but here is a very quick-start for Bioconductor users.
+Bulker has good [documentation](https://bulker.databio.org/en/latest/), but here is a very quick-start for Bioconductor users. 
 
 1. Install bulker by doing (install `pip` using Homebrew, Linux package manager, instructions from python.org, etc):
-```bash
+```
 pip install --user bulker
 ```
-2. Download my [bulker_config.yaml](https://github.com/waldronlab/config/blob/master/bulker_config.yaml) file
+2. Initialize bulker. You might put the export line in your `~/.bash_profile` if you're going to continue fiddling in other shells, but this initialization only needs to be done once. I'm assuming you're working from your home directory just to simplify things a bit.
 ```
+cd
 export BULKERCFG="bulker_config.yaml"
 bulker init -c $BULKERCFG
 ```
+3. Edit your `bulker_config.yaml` file. Remove the `  crates: null` line, look at my [bulker_config.yaml](https://github.com/waldronlab/config/blob/master/bulker_config.yaml) file, and copy everything from the "crates" section to the end of the file instead. This is where you can make any other changes to how you want Docker (or Singularity) run specifically to your setup.
+4. **Mac OSX users** run an extra script for compatibility, not needed for Linux users. Windows users, I don't know yet. (tip is from [here](https://bulker.databio.org/en/dev/tips/))
+```
+wget https://github.com/databio/bulker/blob/master/fix_mac_user.sh
+chmod 755 fix_mac_user.sh
+./fix_mac_user.sh
+```
+5. Install some crates, like my Bioconductor one:
+```
+bulker load waldronlab/bioconductor
+```
+This should work, but if you want to add / modify, download the source crate 
