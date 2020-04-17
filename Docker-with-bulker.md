@@ -72,7 +72,10 @@ docker run --rm --init \
   --volume="/etc/sudoers.d:/etc/sudoers.d:ro" \
   --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" \
   --workdir="`pwd`" \
+  waldronlab/bioconductor:release R "$@"
 ```
+
+Note that I'm actually using the [waldronlab/bioconductor](https://github.com/waldronlab/bioconductor) Docker containers, which are based on [bioconductor/bioconductor_docker](https://github.com/bioconductor/bioconductor_docker) adding the full texlive distribution because I like to be able to build most vignettes without hassle. You could change this by loading your own version of [waldronlab/bioconductor.yaml](https://github.com/databio/hub.bulker.io/blob/master/waldronlab/bioconductor.yaml) above and re-initializing. 
 
 If this doesn't work for you, let me know. For many more options and flexibility, see the [Bulker documentation](https://bulker.databio.org/en/dev/).
 
