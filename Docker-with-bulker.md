@@ -21,7 +21,7 @@ docker run \
 
 To simplify this I am now instead using [bulker.io](https://bulker.io/) everyday Docker use on my laptop and server. It allows me to decide on the Docker images, tags, and options I want to use, to configure these, and then to forget about it and go about work using short command-line options.  For example, instead of running the above command I now just run `rstudio-server-dev` for the development version of Bioconductor or `rstudio-server` for the release version, or both at the same time. It maps your home directory and user permissions into the container, so you can continue working on your home directory (and other mount points if you wish) as if you hadn't moved into a Docker container. And I don't have to define a bunch of long aliases, this is what Bulker does.
 
-## Bulker quick-start
+## Installing Bulker
 
 This assumes you can run some things on the command line. 
 Bulker has good [documentation](https://bulker.databio.org/en/latest/), but here is a very quick-start for Bioconductor users. 
@@ -47,4 +47,42 @@ chmod 755 fix_mac_user.sh
 ```
 bulker load waldronlab/bioconductor
 ```
-This should work, but if you want to add / modify, download the source crate 
+This should work, but if you want, download and add / modify, download the [source bioconductor.yaml file](https://github.com/databio/hub.bulker.io/tree/master/waldronlab) then load it with `bulker load -f bioconductor.yaml`.
+6. Initialize the crate. This is a convenient line to add to your `~/.bash_profile` so it runs in every shell you open:
+```
+bulker init waldronlab/bioconductor
+```
+
+You're done. You can see what you've done now, for example here is what the command `R` now invokes on my laptop:
+```bash
+aldronlab/levi| ~$ which R
+/Users/lwaldron/bulker_crates/waldronlab/bioconductor/default/R
+waldronlab/levi| ~$ cat `which R`
+#!/bin/sh
+
+docker run --rm --init \
+  -it --volume=/Users/lwaldron/R/bioc-release:/usr/local/lib/R/host-site-library -e DISABLE_AUTH=true -p 8787:8787 -v /Users/lwaldron:/home/rstudio \
+  --user=$(id -u):$(id -g) \
+  --network="host" \
+  --env "DISPLAY" \
+  --volume "$HOME:$HOME" \
+  --volume="/etc/group:/etc/group:ro" \
+  --volume="/Users/lwaldron/templates/mac_passwd:/etc/passwd:ro" \
+  --volume="/etc/shadow:/etc/shadow:ro"  \
+  --volume="/etc/sudoers.d:/etc/sudoers.d:ro" \
+  --volume="/tmp/.X11-unix:/tmp/.X11-unix:rw" \
+  --workdir="`pwd`" \
+```
+
+If this doesn't work for you, let me know. For many more options and flexibility, see the [Bulker documentation](https://bulker.databio.org/en/dev/).
+
+## Using R/Bioconductor in Docker with Bulker
+
+From here it's pretty easy. The first time you run a command, the Docker image will be pulled.
+* `R` and `Rscript` work like the command-line versions, including things like `R CMD build` and `R CMD check` (the way I've set things up, this is the version of R corresponding to bioc-release). Install packages the [regular way](https://bioconductor.org/install/) (`BiocManager::install()`), they will persist in `~/R/bioc-release` (you can change this default in your `bulker_config.yaml`). After a major upgrade of R or gcc you'll have to clean this directory and install packages anew, but otherwise until you run into weird troubles about packages having been installed on the wrong R or C compiler version you can just keep updating the packages.
+* `Rdev` and `Rscriptdev` for the R version corresponding to bioc-devel. Installed packages go in `~/R/bioc-rdevel`.
+* `_R` or `_Rdev` to open bash shells in the above two containers. Or in general, prepend `_` to any command to open a shell in that Docker container.
+* `rstudio-server` launches Bioconductor release on http://localhost:8787 (again, edit the `bulker_config.yaml` if you don't like this choice, if you want to set a password, etc)
+* `rstudio-server-dev` launches Bioconductor devel on http://localhost:8788. Note that if you run these two rstudio instances at the same time, you may have to access the in different browsers or in "private" browsing windows. You'll get some funny messages about changing R versions when you run release and devel side by side, but these seem harmless.
+
+That's all. I'm also using Bulker for other things (pdftk, emacs, and jekyll, see the [waldronlab/levi](https://github.com/databio/hub.bulker.io/blob/master/waldronlab/levi.yaml) crate), and it even makes piping between commands run in different Docker containers easy. But I won't get into that here. For using and developing in R and Bioconductor, the above is all I've needed so far.
