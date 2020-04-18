@@ -6,7 +6,7 @@ Docker is great because it allows us to share a common environment for developme
 
 For example, the [bioconductor/bioconductor_docker](https://github.com/bioconductor/bioconductor_docker) Docker images can allow you to run the release and development versions of Bioconductor at any time, and install nearly all Bioconductor packages, without having to install anything other than Docker (and not even libxml2)! The same holds true for many other Bioinformatic tools now available in Docker containers. They just work, without having  to install them. 
 
-However, Docker is notoriously long on complicated options. For example just to launch an RStudio server using the instructions above involves at a minimum:
+However, Docker has notoriously long and complicated options. For example just to launch an RStudio server using the instructions above involves at a minimum:
 
 ```
 docker run \
@@ -19,11 +19,11 @@ docker run \
 
 ## Bulker
 
-To simplify this I am now instead using [bulker.io](https://bulker.io/) everyday Docker use on my laptop and server. It allows me to decide on the Docker images, tags, and options I want to use, to configure these, and then to forget about it and go about work using short command-line options.  For example, instead of running the above command I now just run `rstudio-server-dev` for the development version of Bioconductor or `rstudio-server` for the release version, or both at the same time. It maps your home directory and user permissions into the container, so you can continue working on your home directory (and other mount points if you wish) as if you hadn't moved into a Docker container. And I don't have to define a bunch of long aliases, this is what Bulker does.
+To simplify this I am now using [bulker.io](https://bulker.io/) for everyday Docker use on my laptop and server. It allows me to decide on the Docker images, tags, and options I want to use, to configure these, and then to forget about it and go about work using the same commands I would use if I had installed the software.  For example, instead of running the above command I now just run `rstudio-server-dev` for the development version of Bioconductor or `rstudio-server` for the release version, or both at the same time. It maps my home directory and user permissions into the container, so I can continue using my home directory (and other mount points) as if I hadn't moved into a Docker container. And I don't have to define a bunch of long aliases; this is what Bulker does.
 
 ## Installing Bulker
 
-This assumes you can run some things on the command line. 
+These instructions assume you can run some things on the command line. 
 Bulker has good [documentation](https://bulker.databio.org/en/latest/), but here is a very quick-start for Bioconductor users. 
 
 1. Install bulker by doing (install `pip` using Homebrew, Linux package manager, instructions from python.org, etc):
@@ -47,7 +47,7 @@ chmod 755 fix_mac_user.sh
 ```
 bulker load waldronlab/bioconductor
 ```
-This should work, but if you want, download and add / modify, download the [source bioconductor.yaml file](https://github.com/databio/hub.bulker.io/tree/master/waldronlab) then load it with `bulker load -f bioconductor.yaml`.
+This should work, but if you want to add / modify what I've mapped to containers, download the [source bioconductor.yaml file](https://github.com/databio/hub.bulker.io/tree/master/waldronlab) then load it with `bulker load -f bioconductor.yaml`.
 6. Initialize the crate. This is a convenient line to add to your `~/.bash_profile` so it runs in every shell you open:
 ```
 bulker init waldronlab/bioconductor
@@ -55,7 +55,7 @@ bulker init waldronlab/bioconductor
 
 You're done. You can see what you've done now, for example here is what the command `R` now invokes on my laptop:
 ```bash
-aldronlab/levi| ~$ which R
+waldronlab/levi| ~$ which R
 /Users/lwaldron/bulker_crates/waldronlab/bioconductor/default/R
 waldronlab/levi| ~$ cat `which R`
 #!/bin/sh
@@ -75,7 +75,9 @@ docker run --rm --init \
   waldronlab/bioconductor:release R "$@"
 ```
 
-Note that I'm actually using the [waldronlab/bioconductor](https://github.com/waldronlab/bioconductor) Docker containers, which are based on [bioconductor/bioconductor_docker](https://github.com/bioconductor/bioconductor_docker) adding the full texlive distribution because I like to be able to build most vignettes without hassle. You could change this by loading your own version of [waldronlab/bioconductor.yaml](https://github.com/databio/hub.bulker.io/blob/master/waldronlab/bioconductor.yaml) above and re-initializing. 
+Like I said, Docker command-line options can be brutal, and I honestly don't really know what many of those options do. But thanks to Bulker, I don't have to. 
+
+Note that I'm using the [waldronlab/bioconductor](https://github.com/waldronlab/bioconductor) Docker containers to run R/Bioconductor, which are based on [bioconductor/bioconductor_docker](https://github.com/bioconductor/bioconductor_docker) but add the full texlive distribution because I like being able to build most vignettes without hassle. You could change this by loading your own version of [waldronlab/bioconductor.yaml](https://github.com/databio/hub.bulker.io/blob/master/waldronlab/bioconductor.yaml) above and re-initializing. 
 
 If this doesn't work for you, let me know. For many more options and flexibility, see the [Bulker documentation](https://bulker.databio.org/en/dev/).
 
