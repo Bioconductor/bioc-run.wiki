@@ -36,7 +36,19 @@ cd
 export BULKERCFG="bulker_config.yaml"
 bulker init -c $BULKERCFG
 ```
-3. Edit your `bulker_config.yaml` file. Remove the `  crates: null` line, look at my [bulker_config.yaml](https://github.com/waldronlab/config/blob/master/bulker_config.yaml) file, and copy everything from the "crates" section to the end of the file instead. This is where you can make any other changes to how you want Docker (or Singularity) run specifically to your setup.
+3. Edit your `bulker_config.yaml` file. Remove the `  crates: null` line, look at my [bulker_config.yaml](https://github.com/waldronlab/config/blob/master/bulker_config.yaml) file, and copy parts you want from the "crates" section instead. This is where you can make any other changes to how you want Docker (or Singularity) run specifically to your setup.
+
+*Note*: on our lab server, I make this change to put R libraries in a shared location instead of in my home directory (e.g. `--volume=/usr/local/lib/R/site-library:/usr/local/lib/R/host-site-library` instead of `--volume=${HOME}/R/bioc-release`). Optional way to easily share a package library with others.
+```bash
+  tool_args:
+    waldronlab:
+      bioconductor:
+        default:
+          docker_args: --volume=/usr/local/lib/R/site-library:/usr/local/lib/R/host-site-library -e PASSWORD=rstudiopassword -p 8787:8787 -v ${HOME}:/home/rstudio
+        devel:
+          docker_args: --volume=/usr/local/lib/Rdev/site-library:/usr/local/lib/R/host-site-library -e PASSWORD=rstudiopassword -p 8788:8787 -v ${HOME}:/home/rstudio
+```
+
 4. **Mac OSX users** run an extra script for compatibility, not needed for Linux users. Windows users, I don't know yet. (tip is from [here](https://bulker.databio.org/en/dev/tips/))
 ```
 wget https://github.com/databio/bulker/blob/master/fix_mac_user.sh
