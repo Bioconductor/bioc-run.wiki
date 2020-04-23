@@ -33,7 +33,7 @@ pip install --user bulker
 2. Initialize bulker. You might put the export line in your `~/.bash_profile` if you're going to continue fiddling in other shells, but this initialization only needs to be done once. I'm assuming you're working from your home directory just to simplify things a bit.
 ```
 cd
-export BULKERCFG="bulker_config.yaml"
+export BULKERCFG="${HOME}/bulker_config.yaml"
 bulker init -c $BULKERCFG
 ```
 3. Edit your `bulker_config.yaml` file. Remove the `  crates: null` line, look at my [bulker_config.yaml](https://github.com/waldronlab/config/blob/master/bulker_config.yaml) file, and copy parts you want from the "crates" section instead. This is where you can make any other changes to how you want Docker (or Singularity) run specifically to your setup.
