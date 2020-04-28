@@ -55,11 +55,13 @@ wget https://github.com/databio/bulker/blob/master/fix_mac_user.sh
 chmod 755 fix_mac_user.sh
 ./fix_mac_user.sh
 ```
+
 5. Install some crates, like my Bioconductor one:
 ```
 bulker load waldronlab/bioconductor
 ```
 This should work, but if you want to add / modify what I've mapped to containers, download the [source bioconductor.yaml file](https://github.com/databio/hub.bulker.io/tree/master/waldronlab) then load it with `bulker load -f bioconductor.yaml`.
+
 6. Initialize the crate. This is a convenient line to add to your `~/.bash_profile` so it runs in every shell you open:
 ```
 bulker activate waldronlab/bioconductor
