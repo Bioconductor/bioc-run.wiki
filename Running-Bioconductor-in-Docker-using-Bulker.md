@@ -36,18 +36,10 @@ cd
 export BULKERCFG="${HOME}/bulker_config.yaml"
 bulker init -c $BULKERCFG
 ```
-3. Edit your `bulker_config.yaml` file. Remove the `  crates: null` line, look at my [bulker_config.yaml](https://github.com/waldronlab/config/blob/master/bulker_config.yaml) file, and copy parts you want from the "crates" section instead. This is where you can make any other changes to how you want Docker (or Singularity) run specifically to your setup.
 
-*Note*: on our lab server, I make this change to put R libraries in a shared location instead of in my home directory (e.g. `--volume=/usr/local/lib/R/site-library:/usr/local/lib/R/host-site-library` instead of `--volume=${HOME}/R/bioc-release`). Optional way to easily share a package library with others.
-```bash
-  tool_args:
-    waldronlab:
-      bioconductor:
-        default:
-          docker_args: --volume=/usr/local/lib/R/site-library:/usr/local/lib/R/host-site-library -e PASSWORD=rstudiopassword -p 8787:8787 -v ${HOME}:/home/rstudio
-        devel:
-          docker_args: --volume=/usr/local/lib/Rdev/site-library:/usr/local/lib/R/host-site-library -e PASSWORD=rstudiopassword -p 8788:8787 -v ${HOME}:/home/rstudio
-```
+3. Edit your `bulker_config.yaml` file. Look at my [bulker_config.yaml](https://github.com/waldronlab/config/blob/master/bulker_config.yaml) file, and copy the *tool_args* section (you can skip the curatedmetagenomics part unless you're interested in metagenomics too). You can change where you mount your host package directories by replacing `${HOME}/R/bioc-release` and/or `${HOME}/R/bioc-devel`.
+
+*Note*: on our lab server, I made this change to put R libraries in a shared location instead of in my home directory (e.g. `--volume=/usr/local/lib/R/site-library:/usr/local/lib/R/host-site-library` instead of `--volume=${HOME}/R/bioc-release`). All others have to do now is edit their `.bash_profile` like here, including pointing to my value of the environment variable `$BULKERCFG`, to share the same Docker images and R package directories. 
 
 4. **Mac OSX users** run an extra script for compatibility, not needed for Linux users. Windows users, I don't know yet. (tip is from [here](https://bulker.databio.org/en/dev/tips/)). This will modify your `$BULKERCFG` file (`~/bulker_config.yaml` by default).
 ```
