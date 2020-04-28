@@ -97,7 +97,7 @@ Repeat steps 5 and 6 for any other crates that look useful to you, including oth
 
 ## Using Singularity on an HPC
 
-To setup on the [CUNY HPC](), I added the following to my `.bash_profile` to get access to pip, python3, and singularity at shell startup, and to define the `$BULKERCFG` variable:
+To setup on the [CUNY HPC](https://cunyhpc.csi.cuny.edu/), I added the following to my `.bash_profile` to get access to pip, python3, and singularity at shell startup, and to define the `$BULKERCFG` variable:
 
 ```
 module load python/miniconda3
