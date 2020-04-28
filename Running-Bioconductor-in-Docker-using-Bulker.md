@@ -95,6 +95,35 @@ Repeat steps 5 and 6 for any other crates that look useful to you, including oth
 
 8. If you don't want bulker to re-initialize your shell, see https://bulker.databio.org/en/latest/tips/.
 
+## Using Singularity on an HPC
+
+To setup on the [CUNY HPC](), I added the following to my `.bash_profile` to get access to pip, python3, and singularity at shell startup, and to define the `$BULKERCFG` variable:
+
+```
+module load python/miniconda3
+module load singularity
+export BULKERCFG="${HOME}/bulker_config.yaml"
+```
+
+Then installed bulker:
+```
+pip install --user bulker
+```
+
+Then obeying a warning I got, I also added the following to my `~/.bash_profile`:
+```
+export PATH=$HOME/.local/bin:$PATH
+```
+
+Then logged out and in again to make sure the above changes took effect, and continued with the above instructions:
+```bash
+[levi.waldron@karle ~]$ bulker init -c $BULKERCFG
+Guessing container engine is singularity.
+Wrote new configuration file: /scratch/levi.waldron/bulker_config.yaml
+```
+
+At the `bulker load` stage I'm currently getting an error ([see issue](https://github.com/databio/bulker/issues/55)), will update once I get this working.
+
 ## Conclusions
 
 I'm using the [waldronlab/bioconductor](https://github.com/waldronlab/bioconductor) Docker containers to run R/Bioconductor, which are based on [bioconductor/bioconductor_docker](https://github.com/bioconductor/bioconductor_docker) but add the full texlive distribution because I like being able to build most vignettes without hassle. You could change this by loading your own version of [waldronlab/bioconductor.yaml](https://github.com/databio/hub.bulker.io/blob/master/waldronlab/bioconductor.yaml) above and re-initializing. 
