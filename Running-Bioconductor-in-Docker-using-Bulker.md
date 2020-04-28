@@ -49,7 +49,7 @@ bulker init -c $BULKERCFG
           docker_args: --volume=/usr/local/lib/Rdev/site-library:/usr/local/lib/R/host-site-library -e PASSWORD=rstudiopassword -p 8788:8787 -v ${HOME}:/home/rstudio
 ```
 
-4. **Mac OSX users** run an extra script for compatibility, not needed for Linux users. Windows users, I don't know yet. (tip is from [here](https://bulker.databio.org/en/dev/tips/))
+4. **Mac OSX users** run an extra script for compatibility, not needed for Linux users. Windows users, I don't know yet. (tip is from [here](https://bulker.databio.org/en/dev/tips/)). This will modify your `$BULKERCFG` file (`~/bulker_config.yaml` by default).
 ```
 wget https://github.com/databio/bulker/blob/master/fix_mac_user.sh
 chmod 755 fix_mac_user.sh
@@ -89,7 +89,15 @@ docker run --rm --init \
 
 Like I said, Docker command-line options can be brutal, and I honestly don't really know what many of those options do. But thanks to Bulker, I don't have to. 
 
-Note that I'm using the [waldronlab/bioconductor](https://github.com/waldronlab/bioconductor) Docker containers to run R/Bioconductor, which are based on [bioconductor/bioconductor_docker](https://github.com/bioconductor/bioconductor_docker) but add the full texlive distribution because I like being able to build most vignettes without hassle. You could change this by loading your own version of [waldronlab/bioconductor.yaml](https://github.com/databio/hub.bulker.io/blob/master/waldronlab/bioconductor.yaml) above and re-initializing. 
+7. Install any other crates that might be useful to you.
+
+Repeat steps 5 and 6 for any other crates that look useful to you, including others at https://github.com/databio/hub.bulker.io/tree/master/databio or custom local "crates" you make. For example, I also use [waldronlab/metagenomics](https://github.com/databio/hub.bulker.io/blob/master/waldronlab/metagenomics.yaml) and [waldronlab/levi](https://github.com/databio/hub.bulker.io/blob/master/waldronlab/levi.yaml). `bulker activate` accepts a comma-separated list of creates, such as `bulker activate waldronlab/bioconductor,waldronlab/levi,waldronlab/metagenomics`.
+
+8. If you don't want bulker to re-initialize your shell, see https://bulker.databio.org/en/latest/tips/.
+
+## Conclusions
+
+I'm using the [waldronlab/bioconductor](https://github.com/waldronlab/bioconductor) Docker containers to run R/Bioconductor, which are based on [bioconductor/bioconductor_docker](https://github.com/bioconductor/bioconductor_docker) but add the full texlive distribution because I like being able to build most vignettes without hassle. You could change this by loading your own version of [waldronlab/bioconductor.yaml](https://github.com/databio/hub.bulker.io/blob/master/waldronlab/bioconductor.yaml) above and re-initializing. 
 
 If this doesn't work for you, let me know. For many more options and flexibility, see the [Bulker documentation](https://bulker.databio.org/en/dev/).
 
