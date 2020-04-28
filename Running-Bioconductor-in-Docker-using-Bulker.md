@@ -124,7 +124,20 @@ Guessing container engine is singularity.
 Wrote new configuration file: /scratch/levi.waldron/bulker_config.yaml
 ```
 
-At the `bulker load` stage I'm currently getting an error ([see issue](https://github.com/databio/bulker/issues/55)), will update once I get this working.
+I copied some "crates" settings into this file from my [bulker_config.yaml](https://github.com/waldronlab/config/blob/master/bulker_config.yaml) file, and then did some bulker load commands (the `-b` flag pulls the singularity image right away, which gets around a current issue with auto-pulls  in bulker and Singularity 3, [see issue](https://github.com/databio/bulker/issues/55)).
+
+```bash
+bulker load waldronlab/bioconductor -b
+bulker load waldronlab/metagenomics -b
+bulker load waldronlab/levi -b
+```
+
+And add to my `.bash_profile`, as before (obviously only keep the crates you want, maybe just waldronlab/bioconductor):
+```
+bulker activate waldronlab/levi,waldronlab/metagenomics,waldronlab/bioconductor
+```
+
+**TODO**: if sharing this setup among the lab, set up permissions on my `$BULKERCFG` environment variable and `${HOME}/simages` directory so everyone can use the same setup and images.
 
 ## Conclusions
 
