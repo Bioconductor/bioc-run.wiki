@@ -62,7 +62,7 @@ bulker load waldronlab/bioconductor
 This should work, but if you want to add / modify what I've mapped to containers, download the [source bioconductor.yaml file](https://github.com/databio/hub.bulker.io/tree/master/waldronlab) then load it with `bulker load -f bioconductor.yaml`.
 6. Initialize the crate. This is a convenient line to add to your `~/.bash_profile` so it runs in every shell you open:
 ```
-bulker init waldronlab/bioconductor
+bulker activate waldronlab/bioconductor
 ```
 
 You're done. You can see what you've done now, for example here is what the command `R` now invokes on my laptop:
